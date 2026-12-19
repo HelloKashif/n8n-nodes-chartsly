@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-chartsly",
+  "version": "0.1.0",
+  "description": "Chartsly for n8n: render templates and charts, update a chart's data, and start a workflow when a render is done or failed.",
+  "license": "MIT",
+  "homepage": "https://chartsly.com/docs/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "chartsly",
+    "charts",
+    "image generation"
+  ],
+  "author": {
+    "name": "Chartsly",
+    "email": "hello@chartsly.com",
+    "url": "https://chartsly.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HelloKashif/n8n-nodes-chartsly.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ChartslyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Chartsly/Chartsly.node.js",
+      "dist/nodes/ChartslyTrigger/ChartslyTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.6.5",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/HelloKashif/n8n-nodes-chartsly/issues"
+  }
+}

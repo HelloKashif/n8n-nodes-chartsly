@@ -1,0 +1,27 @@
+# Publishes the package to npm when a version tag (0.1.0, 1.2.3-rc.1) is pushed, with an npm
+# provenance statement, as n8n's verification requires. npm authenticates this workflow by
+# trusted publishing (GitHub's OIDC token): the package's npm settings name this repository and
+# this file, and no npm token is stored anywhere.
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test
+      # In GitHub Actions, `n8n-node release` lints, builds and runs `npm publish` with provenance.
+      - run: npm run release
